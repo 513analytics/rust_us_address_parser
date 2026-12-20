@@ -1,0 +1,49 @@
+[package]
+name = "usaddress-parser"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+authors = ["513 Analytics LLC", "Claude (Anthropic)"]
+description = "Pure-Rust port of DataMade's usaddress: tag the parts of a US address string with a conditional random field. No Python, no C."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/513analytics/rust_us_address_parser"
+keywords = ["address", "usaddress", "crf", "parser", "nlp"]
+categories = ["parser-implementations", "text-processing"]
+# Patterns are anchored with a leading "/" so that training/README.md and
+# parity/README.md (and parity/.venv/**/LICENSE) are not picked up.
+include = [
+    "/src/**",
+    "/models/**",
+    "/Cargo.toml",
+    "/README.md",
+    "/LICENSE",
+    "/THIRD_PARTY_LICENSES.md",
+    "/CHANGELOG.md",
+    "/PARITY.md",
+]
+
+[dependencies]
+crfs = "0.4"
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+
+[features]
+default = []
+# Serialize and deserialize the output types with serde.
+serde = ["dep:serde"]
+# The `usaddress-parser` command-line binary.
+cli = ["serde", "dep:serde_json"]
+
+[[bin]]
+name = "usaddress-parser"
+path = "src/bin/usaddress-parser.rs"
+required-features = ["cli"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dev-dependencies]
+# Used only by the tests in tests/ to read the goldens in parity/goldens/.
+serde_json = "1"
+flate2 = "1"

@@ -1,0 +1,72 @@
+{
+  "usaddress": "0.5.16",
+  "python-crfsuite": "0.9.12",
+  "parserator": "0.6.9",
+  "python": "3.13.4",
+  "model_sha256": "37ea2e93ece3b9340b4da455839ded8bb11a6c6ecaccfc3c8f80ed922f5065d9",
+  "corpora": {
+    "upstream_tests": {
+      "file": "upstream_tests.jsonl",
+      "records": 36,
+      "uncompressed_bytes": 186232,
+      "file_bytes": 186232,
+      "sha256_uncompressed": "c1d909881d1b06f7d2843007c2e619ff7e56645ef0fd7cd66d8e7df8d4037203"
+    },
+    "edge_cases": {
+      "file": "edge_cases.jsonl.gz",
+      "records": 396,
+      "uncompressed_bytes": 2512874,
+      "file_bytes": 74134,
+      "sha256_uncompressed": "3c8befb4ff3b82233a085889bbf326fd32b5fb5f87a53667cdf9c2b4e99ff6f7"
+    },
+    "train_labeled": {
+      "file": "train_labeled.jsonl.gz",
+      "records": 1513,
+      "uncompressed_bytes": 12758688,
+      "file_bytes": 513807,
+      "sha256_uncompressed": "4dd5452f6a868820a249437492e1939cb1bbe552e3f896bee632f6b36b096970"
+    },
+    "test_labeled": {
+      "file": "test_labeled.jsonl",
+      "records": 146,
+      "uncompressed_bytes": 1305534,
+      "file_bytes": 1305534,
+      "sha256_uncompressed": "18121cc3498d2c1690f457462ef8bd52ab0336b113f5444a5ebde152c9b5e8fc"
+    },
+    "test_multi_word_state_addresses": {
+      "file": "test_multi_word_state_addresses.jsonl",
+      "records": 5,
+      "uncompressed_bytes": 60539,
+      "file_bytes": 60539,
+      "sha256_uncompressed": "86237193bda8b33473d08554d19123f9a327fee952a4e17f703b635b747a4a24"
+    },
+    "test_simple_address_patterns": {
+      "file": "test_simple_address_patterns.jsonl",
+      "records": 8,
+      "uncompressed_bytes": 63063,
+      "file_bytes": 63063,
+      "sha256_uncompressed": "d62d493443b52d8124c9fdbbe7f8d3b5c513d8d56bd3c2e84729097c2b6d3542"
+    },
+    "test_synthetic_clean_osm_data": {
+      "file": "test_synthetic_clean_osm_data.jsonl.gz",
+      "records": 4120,
+      "uncompressed_bytes": 24755534,
+      "file_bytes": 644926,
+      "sha256_uncompressed": "6ba647142bd86813768a4794e868ffd2df80b66395c09ace02c5f8cb0594b4ca"
+    },
+    "test_synthetic_osm_data": {
+      "file": "test_synthetic_osm_data.jsonl.gz",
+      "records": 4122,
+      "uncompressed_bytes": 24771322,
+      "file_bytes": 644565,
+      "sha256_uncompressed": "e88c36c1b94fd7f3e7c1395e28e183ed7a1835457be1051020894fb78c4759a5"
+    },
+    "test_us50_test_tagged": {
+      "file": "test_us50_test_tagged.jsonl.gz",
+      "records": 687,
+      "uncompressed_bytes": 5502948,
+      "file_bytes": 186481,
+      "sha256_uncompressed": "54354ba444ad6fd6d8ca8a337746e29e275147d1da403c71457da6a5f46fcc4c"
+    }
+  }
+}

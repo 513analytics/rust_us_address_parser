@@ -1,0 +1,13 @@
+[project]
+name = "usaddress-parser-parity"
+version = "0.0.0"
+description = "Reference-implementation harness for the usaddress-parser Rust crate (generates goldens from the pinned upstream packages). Not part of the published crate."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "usaddress==0.5.16",
+    "python-crfsuite==0.9.12",
+    "parserator==0.6.9",
+]
+
+[tool.uv]
+package = false

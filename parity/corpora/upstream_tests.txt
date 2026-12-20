@@ -1,0 +1,44 @@
+%% upstream_tests.txt: string inputs from usaddress v0.5.16 tests/ (commit aa7699b53a0843fc443f9e87285b88cbd9eaf50a), MIT, https://github.com/datamade/usaddress
+%% Sources: tests/test_tokenizing.py (arguments of tokenize()), tests/test_tagging.py (s1), tests/test_token_features.py (tokenFeatures argument).
+%% test_labeling.py reads measure_performance/test_data/*.xml; those files are separate corpora (see parity/corpora/upstream/).
+%% Format: one JSON string literal per line; lines starting with '%%' are comments.
+%% from tests/test_tokenizing.py
+"# 1 abc st"
+"#1 abc st"
+"box # 1 abc st"
+"box #1 abc st"
+"box# 1 abc st"
+"box#1 abc st"
+"1 abc st,suite 1"
+"1 abc st;suite 1"
+"1-5 abc road"
+"1 abc st"
+"1  abc st"
+"1 abc st "
+" 1 abc st"
+"222 W. Merchandise Mart Plaza"
+"222 W Merchandise Mart Plaza, Chicago, IL"
+"123 Monroe- St"
+"222 W Merchandise Mart Plaza Chicago IL 60654"
+"123 & 456"
+"123&456"
+"123& 456"
+"123 &456"
+"123 &#38; 456"
+"123&#38;456"
+"123&#38; 456"
+"123 &#38;456"
+"123 &amp; 456"
+"123&amp;456"
+"123&amp; 456"
+"123 &amp;456"
+"222 W Merchandise Mart Plaza (1871) Chicago IL 60654"
+"222 W Merchandise Mart Plaza (1871), Chicago IL 60654"
+"222 W Merchandise Mart Plaza(1871) Chicago IL 60654"
+%% from tests/test_tagging.py
+"1775 Broadway And 57th, Newyork NY"
+%% from tests/test_token_features.py
+"\u00e5"
+%% from README.md / docs/index.rst usage examples (v0.5.16)
+"123 Main St. Suite 100 Chicago, IL"
+"Robie House, 5757 South Woodlawn Avenue, Chicago, IL 60637"
