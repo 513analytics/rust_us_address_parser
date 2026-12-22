@@ -5,7 +5,8 @@ A Rust port of [usaddress](https://github.com/datamade/usaddress) by [DataMade](
 usaddress tags the parts of a US address string (street number, street name, city,
 state, ZIP code, and so on) with a conditional random field (CRF). This crate does the
 same in pure Rust: no Python and no C at build time or at run time. The model is
-embedded in the crate, so there is nothing to download or train.
+embedded in the crate, so there is nothing to download or train. You can also train a
+model on your own labeled strings and load it.
 
 This crate is **not affiliated with or endorsed by DataMade** or The Atlanta Journal
 Constitution. All credit for the method, the label set, the feature design, the word
@@ -14,11 +15,18 @@ lists, the model and the training data belongs to them.
 ## Install
 
 ```text
-cargo add usaddress-parser
+cargo add usaddress-parser@0.2
 ```
 
-Minimum supported Rust version: 1.88. Optional features: `serde` (serialize and
-deserialize the output types) and `cli` (the `usaddress-parser` binary).
+Minimum supported Rust version: 1.88.
+
+| Feature | What it adds | Extra dependencies |
+|---|---|---|
+| (default) | `parse`, `tag`, the embedded model, custom models with `Parser` | none beyond `crfs` |
+| `serde` | `Serialize` and `Deserialize` for the output types | `serde` |
+| `train` | the `train` module: read parserator XML and train a model | `roxmltree` |
+| `cli` | the `usaddress-parser` binary (`parse`, `tag`) | `serde`, `serde_json` |
+| `cli` and `train` | also `usaddress-parser train` | |
 
 ## Usage
 
@@ -96,20 +104,94 @@ match tag("1 Main St, 2 Oak St, Springfield, 3 Pine St") {
 The model is loaded once, on first use, and shared by all threads: the functions take
 no lock and can be called from any number of threads at the same time.
 
-### Command line
+### Custom models
 
-```text
-cargo install usaddress-parser --features cli
+A `Parser` owns a model in CRFsuite's file format and offers `parse`, `tag` and
+`tag_with_mapping` like the free functions, which always use the embedded model. It is
+`Send` and `Sync`.
 
-usaddress-parser tag "123 Main St, Springfield, IL 62701"
-usaddress-parser parse "123 Main St, Springfield, IL 62701"
-printf '123 Main St\nPO Box 5, Reno NV\n' | usaddress-parser tag --jsonl
+```rust,no_run
+use usaddress_parser::Parser;
+
+let parser = Parser::from_path("model.crfsuite")?; // or Parser::from_bytes(bytes)
+let tagged = parser.tag("123 Main St, Springfield, IL 62701")?;
+# Ok::<(), Box<dyn std::error::Error>>(())
 ```
 
-`tag` prints `{"address_type": ..., "components": {...}}`; `parse` prints
-`{"tokens": [{"token": ..., "label": ...}]}`. With `--jsonl`, each input line gives one
-JSON object that also has an `"input"` field. A repeated label is reported as
-`{"error": "RepeatedLabelError", ...}`; `tag <ADDRESS>` then exits with status 1.
+Loading checks the whole file, so a truncated or corrupt model is a `ModelError` and not
+a panic, and a model with a label that `Label` does not have is rejected. The format has
+no checksum, so a damaged weight or name can still load and label differently. A model
+file made by python-crfsuite for usaddress loads too.
+
+## Training
+
+With the `train` feature the crate trains a model from
+[parserator](https://github.com/datamade/parserator) XML, with the features that tagging
+uses:
+
+```rust,no_run
+# #[cfg(feature = "train")]
+# fn main() -> Result<(), Box<dyn std::error::Error>> {
+use usaddress_parser::train::{self, Options};
+
+let examples = train::read_xml("labeled.xml")?;
+let summary = train::train(&examples, &Options::default(), "model.crfsuite")?;
+println!("{} rows used", summary.examples_used);
+# Ok(())
+# }
+# #[cfg(not(feature = "train"))]
+# fn main() {}
+```
+
+Exact duplicate rows are dropped and the order of the rest is kept, so the same input
+gives the same file. `Options::default()` has parserator's regularization (`c1` 0.1,
+`c2` 0.01, `min_freq` 0) and `max_iterations: None`, which means
+`train::DEFAULT_MAX_ITERATIONS`, 1000 optimizer steps.
+
+**The trainer is not CRFsuite's.** It is the L-BFGS trainer of `crfs` 0.4.1, which has a
+different line search and lacks CRFsuite's test for "the objective has stopped
+improving". The limit of 1000 steps stands in for that test. It is still more steps than
+python-crfsuite takes, each is slower, and the model's weights differ, though its labels
+hardly do. The measured times, differences and accuracy are in
+[parity/TRAINING.md](https://github.com/513analytics/rust_us_address_parser/blob/main/parity/TRAINING.md).
+
+## Command line
+
+```text
+cargo install usaddress-parser@0.2 --features cli,train
+
+usaddress-parser parse [OPTIONS] [TEXT]
+usaddress-parser tag   [OPTIONS] [TEXT]
+usaddress-parser train [OPTIONS] -o MODEL XML...
+usaddress-parser --help | --version
+```
+
+| Option | Meaning |
+|---|---|
+| `--jsonl` | One input per line on stdin, one JSON object per line on stdout. Not with TEXT. |
+| `--model PATH` | Use a custom model file. |
+| `--` | End of options, so TEXT may start with `-`. |
+| `-o`, `--output PATH` | `train`: where to write the model. |
+| `--c1`, `--c2`, `--min-freq`, `--max-iterations` | `train`: the parameters of `Options`. |
+
+Every input gives one JSON object, the same for a single TEXT and with `--jsonl`:
+
+```json
+{"input":"123 Main","tokens":[{"token":"123","label":"AddressNumber"},{"token":"Main","label":"StreetName"}]}
+{"input":"123 Main St","address_type":"Street Address","components":{"AddressNumber":"123","StreetName":"Main","StreetNamePostType":"St"}}
+{"input":"...","error":{"type":"RepeatedLabelError","message":"...","repeated_label":"...","tokens":[{"token":"...","label":"..."}]}}
+```
+
+`train` prints `{"model":"PATH","examples_read":N,"duplicates_dropped":N,"examples_used":N}`.
+
+| Exit status | Meaning |
+|---|---|
+| 0 | Success. With `--jsonl`, repeated labels are reported on their lines. |
+| 1 | `tag` of a single TEXT found a repeated label (the JSON is on stdout, the message on stderr), or training failed. |
+| 2 | Usage error, unreadable model or I/O error. |
+
+A `\r` at the end of a line is removed, an empty line is an empty input, a line that is
+not UTF-8 is decoded lossily, and a closed output pipe ends the program quietly.
 
 ## Labels
 
@@ -171,7 +253,7 @@ is wrong in the same way. See [PARITY.md](https://github.com/513analytics/rust_u
 - [CRFsuite](https://github.com/chokkan/crfsuite) by Naoaki Okazaki (BSD-3-Clause):
   the CRF implementation and model file format.
 - [crfs](https://github.com/messense/crfs-rs) by messense (MIT): the pure-Rust port of
-  CRFsuite that this crate uses for tagging.
+  CRFsuite that this crate uses for tagging and training.
 - [python-crfsuite](https://github.com/scrapinghub/python-crfsuite) by ScrapingHub
   (MIT): used to train the reference model and to generate the parity goldens.
 - The training data includes the IITB / Sunita Sarawagi us50 address set
@@ -184,12 +266,7 @@ Full license texts: [THIRD_PARTY_LICENSES.md](https://github.com/513analytics/ru
 ## Authorship
 
 The Rust code in this crate was written by Claude (Anthropic) — Claude Opus 5.5 and
-Claude Sonnet 5.5, working in Claude Code — directed and reviewed by 513 Analytics LLC.
-
-## Roadmap
-
-Training a model from your own labeled XML (a parserator-compatible trainer built on
-`crfs`) is planned for a later release. Version 0.1 only tags.
+Claude Sonnet 5.5 and 5.6, working in Claude Code — directed and reviewed by 513 Analytics LLC.
 
 ## License
 

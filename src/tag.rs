@@ -169,13 +169,12 @@ impl fmt::Display for RepeatedLabelError {
 
 impl std::error::Error for RepeatedLabelError {}
 
-/// Upstream's `tag`.
+/// Upstream's `tag`, on the labelled tokens of `address`.
 pub(crate) fn tag(
     address: &str,
+    parsed: Vec<(String, Label)>,
     mapping: Option<&TagMapping>,
 ) -> Result<Tagged, RepeatedLabelError> {
-    let parsed = crate::parse(address);
-
     let mut components: Vec<(String, Vec<&str>)> = Vec::new();
     let mut last_label: Option<String> = None;
     let mut is_intersection = false;

@@ -12,6 +12,7 @@ own license is in `LICENSE` (MIT).
 | crfs (messense) | Runtime dependency: pure-Rust CRFsuite port (tagging, training). | MIT |
 | cqdb (messense) | Dependency of crfs. | MIT |
 | liblbfgs (Wenping Guo; derived from libLBFGS by Naoaki Okazaki and the Nocedal Fortran code) | Dependency of crfs (L-BFGS optimizer). | MIT |
+| roxmltree (Yevhenii Reizner) | Optional dependency, feature `train`: reads training XML. | MIT OR Apache-2.0 |
 | python-crfsuite (ScrapingHub) | Produced the reference model (training and parity goldens). Not shipped. | MIT |
 | parserator (DataMade) | Produced the reference model (training and parity goldens). Not shipped. | MIT |
 | Training data in usaddress `training/labeled.xml` | The reference model was trained on it. | See "Training data" at the end and `models/MODELS.md`. |
@@ -184,6 +185,34 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+```
+
+## roxmltree
+
+Used under the MIT license:
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2018 Yevhenii Reizner
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```
 
 ## python-crfsuite

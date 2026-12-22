@@ -5,16 +5,21 @@
 mod charclass;
 mod features;
 mod label;
+mod model_check;
+mod parser;
 mod pyrepr;
 mod tables;
 mod tag;
 mod tokenize;
+#[cfg(feature = "train")]
+pub mod train;
 
 use std::sync::LazyLock;
 
 use crfs::{Attribute, Model, Tagger};
 
 pub use label::{AddressType, Label, ParseLabelError};
+pub use parser::{ModelError, Parser};
 pub use tag::{RepeatedLabelError, TagMapping, Tagged};
 
 /// The usaddress 0.5.16 model, in CRFsuite's file format (see `models/MODELS.md`).
@@ -60,31 +65,39 @@ pub fn tokenize(address: &str) -> Vec<String> {
 /// ```
 #[must_use]
 pub fn parse(address: &str) -> Vec<(String, Label)> {
+    parse_with(TAGGER.as_ref(), address)
+}
+
+/// The labelling shared by [`parse`] and [`Parser::parse`].
+fn parse_with(tagger: Option<&Tagger<'_>>, address: &str) -> Vec<(String, Label)> {
     let tokens = tokenize::tokenize(address);
     if tokens.is_empty() {
         return Vec::new();
     }
-    let attrs = features::tokens2features(&tokens);
-    let xseq: Vec<Vec<Attribute>> = attrs
-        .into_iter()
-        .map(|item| {
-            item.into_iter()
-                .map(|(name, weight)| Attribute::new(name, weight))
-                .collect()
-        })
-        .collect();
+    let xseq = attributes(&tokens);
 
-    let labels: Option<Vec<Label>> = TAGGER
-        .as_ref()
+    let labels: Option<Vec<Label>> = tagger
         .and_then(|tagger| tagger.tag(&xseq).ok())
         .filter(|labels| labels.len() == tokens.len())
         .and_then(|labels| labels.into_iter().map(|l| l.parse().ok()).collect());
 
     match labels {
         Some(labels) => tokens.into_iter().zip(labels).collect(),
-        // Unreachable with the embedded model; keeps the function total.
+        // Unreachable with a model that passed loading; keeps the function total.
         None => tokens.into_iter().map(|t| (t, Label::NotAddress)).collect(),
     }
+}
+
+/// The attributes of each token, as `crfs` takes them for tagging and training.
+fn attributes(tokens: &[String]) -> Vec<Vec<Attribute>> {
+    features::tokens2features(tokens)
+        .into_iter()
+        .map(|item| {
+            item.into_iter()
+                .map(|(name, weight)| Attribute::new(name, weight))
+                .collect()
+        })
+        .collect()
 }
 
 /// Group the labelled tokens of an address into components. This is upstream's
@@ -110,7 +123,7 @@ pub fn parse(address: &str) -> Vec<(String, Label)> {
 /// # Ok::<(), usaddress_parser::RepeatedLabelError>(())
 /// ```
 pub fn tag(address: &str) -> Result<Tagged, RepeatedLabelError> {
-    tag::tag(address, None)
+    tag::tag(address, parse(address), None)
 }
 
 /// Like [`tag`], renaming labels with a [`TagMapping`] first. This is upstream's
@@ -141,7 +154,7 @@ pub fn tag(address: &str) -> Result<Tagged, RepeatedLabelError> {
 /// # Ok::<(), usaddress_parser::RepeatedLabelError>(())
 /// ```
 pub fn tag_with_mapping(address: &str, mapping: &TagMapping) -> Result<Tagged, RepeatedLabelError> {
-    tag::tag(address, Some(mapping))
+    tag::tag(address, parse(address), Some(mapping))
 }
 
 /// The attributes CRFsuite sees for each token, as `(name, weight)` pairs.

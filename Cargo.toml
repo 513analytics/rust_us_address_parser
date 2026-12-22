@@ -1,6 +1,6 @@
 [package]
 name = "usaddress-parser"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.88"
 authors = ["513 Analytics LLC", "Claude (Anthropic)"]
@@ -27,6 +27,7 @@ include = [
 crfs = "0.4"
 serde = { version = "1", features = ["derive"], optional = true }
 serde_json = { version = "1", optional = true }
+roxmltree = { version = "0.21", optional = true }
 
 [features]
 default = []
@@ -34,6 +35,8 @@ default = []
 serde = ["dep:serde"]
 # The `usaddress-parser` command-line binary.
 cli = ["serde", "dep:serde_json"]
+# Train a model from parserator XML.
+train = ["dep:roxmltree"]
 
 [[bin]]
 name = "usaddress-parser"

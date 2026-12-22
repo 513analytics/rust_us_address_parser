@@ -9,12 +9,17 @@ cd parity
 uv sync
 uv run python gen_goldens.py        # rewrites goldens/ (about 3 s)
 uv run python retrain_check.py      # retrains the model like upstream and compares (about 40 s)
+uv run python train_report.py       # the numbers of TRAINING.md (about half an hour; needs cargo)
+uv run python unlicensed_rows.py    # which training rows match OSM / OpenAddresses data
 uv run python gen_tables.py         # rewrites ../src/tables.rs (Python's Unicode classes and word lists)
 ```
 
 `gen_goldens.py` is deterministic: the same inputs give byte-identical goldens (gzip
 files are written with mtime 0). `goldens/MANIFEST.json` lists the package versions, the
 model sha256, and the record count, size and sha256 of every corpus.
+
+`trace/` is a small Rust program that `train_report.py` builds; it shows the rows the Rust
+trainer uses, its objective per iteration, and labels strings with `Parser`.
 
 ## Corpora (`corpora/`)
 

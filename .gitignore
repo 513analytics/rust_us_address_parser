@@ -27,3 +27,5 @@ rustc-ice-*.txt
 parity/private/
 parity/.venv
 parity/__pycache__/
+parity/work/
+parity/trace/target/

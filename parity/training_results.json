@@ -1,0 +1,896 @@
+{
+ "rows_read": 1513,
+ "rows_used": 1488,
+ "rust_rows_equal_python_rows": true,
+ "unlicensed": {
+  "matching_rows": {
+   "OSM, clean": 14,
+   "OSM": 20,
+   "OpenAddresses, Linn County IA": 35
+  },
+  "rows_removed": 69,
+  "rows_used_after": 1421
+ },
+ "training_time": {
+  "rust": {
+   "seconds": 147.7,
+   "trainings_of_this_script_at_once": 1,
+   "before": {
+    "other_busy_processes": 1,
+    "load_average": 8.0
+   },
+   "after": {
+    "other_busy_processes": 2,
+    "load_average": 5.0
+   }
+  },
+  "rust_unlimited": {
+   "seconds": 622.3,
+   "trainings_of_this_script_at_once": 1,
+   "before": {
+    "other_busy_processes": 2,
+    "load_average": 5.0
+   },
+   "after": {
+    "other_busy_processes": 1,
+    "load_average": 3.6
+   }
+  },
+  "rust_stopped": {
+   "seconds": 59.9,
+   "trainings_of_this_script_at_once": 1,
+   "before": {
+    "other_busy_processes": 1,
+    "load_average": 3.6
+   },
+   "after": {
+    "other_busy_processes": 1,
+    "load_average": 5.1
+   }
+  },
+  "rust_without_unlicensed": {
+   "seconds": 151.9,
+   "trainings_of_this_script_at_once": 1,
+   "before": {
+    "other_busy_processes": 1,
+    "load_average": 5.1
+   },
+   "after": {
+    "other_busy_processes": 1,
+    "load_average": 3.7
+   }
+  },
+  "pycrfsuite": {
+   "seconds": 7.0,
+   "trainings_of_this_script_at_once": 1,
+   "before": {
+    "other_busy_processes": 1,
+    "load_average": 2.7
+   },
+   "after": {
+    "other_busy_processes": 2,
+    "load_average": 2.7
+   }
+  },
+  "pycrfsuite_no_delta": {
+   "seconds": 30.9,
+   "trainings_of_this_script_at_once": 1,
+   "before": {
+    "other_busy_processes": 2,
+    "load_average": 2.7
+   },
+   "after": {
+    "other_busy_processes": 1,
+    "load_average": 2.9
+   }
+  }
+ },
+ "cpu_cores": 16,
+ "model_bytes": {
+  "shipped": 133768,
+  "pycrfsuite": 133768,
+  "rust": 133064,
+  "rust_unlimited": 133212,
+  "rust_stopped": 133920,
+  "pycrfsuite_no_delta": 133212,
+  "rust_without_unlicensed": 130460,
+  "pycrfsuite_without_unlicensed": 131444
+ },
+ "iterations": {
+  "features_generated": {
+   "pycrfsuite": 10008,
+   "rust": 10008
+  },
+  "pycrfsuite_stopped_at": 523,
+  "pycrfsuite_no_delta_stopped_at": 2379,
+  "rust_default_limit": 1000,
+  "rust_unlimited_stopped_at": 3177,
+  "rust_would_stop_with_delta_test_at": 568,
+  "loss": [
+   {
+    "iteration": 1,
+    "pycrfsuite": 29210.381401,
+    "pycrfsuite_no_delta": 29210.381401,
+    "rust": 29210.381401
+   },
+   {
+    "iteration": 2,
+    "pycrfsuite": 19427.363597,
+    "pycrfsuite_no_delta": 19427.363597,
+    "rust": 23898.775972
+   },
+   {
+    "iteration": 5,
+    "pycrfsuite": 10083.942178,
+    "pycrfsuite_no_delta": 10083.942178,
+    "rust": 14106.534881
+   },
+   {
+    "iteration": 10,
+    "pycrfsuite": 5554.738726,
+    "pycrfsuite_no_delta": 5554.738726,
+    "rust": 8335.222097
+   },
+   {
+    "iteration": 20,
+    "pycrfsuite": 1947.967753,
+    "pycrfsuite_no_delta": 1947.967753,
+    "rust": 4207.90644
+   },
+   {
+    "iteration": 50,
+    "pycrfsuite": 610.822373,
+    "pycrfsuite_no_delta": 610.822373,
+    "rust": 1429.161373
+   },
+   {
+    "iteration": 100,
+    "pycrfsuite": 561.78451,
+    "pycrfsuite_no_delta": 561.78451,
+    "rust": 674.177271
+   },
+   {
+    "iteration": 200,
+    "pycrfsuite": 552.830129,
+    "pycrfsuite_no_delta": 552.830129,
+    "rust": 556.010438
+   },
+   {
+    "iteration": 300,
+    "pycrfsuite": 551.559549,
+    "pycrfsuite_no_delta": 551.559549,
+    "rust": 552.163519
+   },
+   {
+    "iteration": 523,
+    "pycrfsuite": 551.151099,
+    "pycrfsuite_no_delta": 551.151099,
+    "rust": 551.184382
+   },
+   {
+    "iteration": 568,
+    "pycrfsuite": null,
+    "pycrfsuite_no_delta": 551.131051,
+    "rust": 551.153826
+   },
+   {
+    "iteration": 1000,
+    "pycrfsuite": null,
+    "pycrfsuite_no_delta": 551.096972,
+    "rust": 551.099851
+   },
+   {
+    "iteration": 2379,
+    "pycrfsuite": null,
+    "pycrfsuite_no_delta": 551.095815,
+    "rust": 551.095829
+   },
+   {
+    "iteration": 3177,
+    "pycrfsuite": null,
+    "pycrfsuite_no_delta": null,
+    "rust": 551.095816
+   }
+  ],
+  "rust_line_search_messages": 0
+ },
+ "crate_parser_vs_crfsuite_on_rust_model": {
+  "strings": 10997,
+  "strings_identical": 10997,
+  "strings_pct": 100.0,
+  "tokens": 60788,
+  "tokens_identical": 60788,
+  "tokens_pct": 100.0
+ },
+ "agreement_on_goldens": {
+  "pycrfsuite / rust": {
+   "strings": 10997,
+   "strings_identical": 10996,
+   "strings_pct": 99.991,
+   "tokens": 60788,
+   "tokens_identical": 60787,
+   "tokens_pct": 99.9984
+  },
+  "pycrfsuite / rust_unlimited": {
+   "strings": 10997,
+   "strings_identical": 10996,
+   "strings_pct": 99.991,
+   "tokens": 60788,
+   "tokens_identical": 60787,
+   "tokens_pct": 99.9984
+  },
+  "pycrfsuite / rust_stopped": {
+   "strings": 10997,
+   "strings_identical": 10996,
+   "strings_pct": 99.991,
+   "tokens": 60788,
+   "tokens_identical": 60787,
+   "tokens_pct": 99.9984
+  },
+  "pycrfsuite_no_delta / rust_unlimited": {
+   "strings": 10997,
+   "strings_identical": 10997,
+   "strings_pct": 100.0,
+   "tokens": 60788,
+   "tokens_identical": 60788,
+   "tokens_pct": 100.0
+  },
+  "pycrfsuite / pycrfsuite_no_delta": {
+   "strings": 10997,
+   "strings_identical": 10996,
+   "strings_pct": 99.991,
+   "tokens": 60788,
+   "tokens_identical": 60787,
+   "tokens_pct": 99.9984
+  },
+  "shipped / pycrfsuite": {
+   "strings": 10997,
+   "strings_identical": 10997,
+   "strings_pct": 100.0,
+   "tokens": 60788,
+   "tokens_identical": 60788,
+   "tokens_pct": 100.0
+  },
+  "shipped / rust": {
+   "strings": 10997,
+   "strings_identical": 10996,
+   "strings_pct": 99.991,
+   "tokens": 60788,
+   "tokens_identical": 60787,
+   "tokens_pct": 99.9984
+  },
+  "shipped / rust_unlimited": {
+   "strings": 10997,
+   "strings_identical": 10996,
+   "strings_pct": 99.991,
+   "tokens": 60788,
+   "tokens_identical": 60787,
+   "tokens_pct": 99.9984
+  },
+  "shipped / rust_without_unlicensed": {
+   "strings": 10997,
+   "strings_identical": 10686,
+   "strings_pct": 97.172,
+   "tokens": 60788,
+   "tokens_identical": 60448,
+   "tokens_pct": 99.4407
+  },
+  "rust / rust_without_unlicensed": {
+   "strings": 10997,
+   "strings_identical": 10685,
+   "strings_pct": 97.163,
+   "tokens": 60788,
+   "tokens_identical": 60447,
+   "tokens_pct": 99.439
+  },
+  "pycrfsuite / pycrfsuite_without_unlicensed": {
+   "strings": 10997,
+   "strings_identical": 10685,
+   "strings_pct": 97.163,
+   "tokens": 60788,
+   "tokens_identical": 60445,
+   "tokens_pct": 99.4357
+  }
+ },
+ "weights": {
+  "pycrfsuite / rust": {
+   "features": [
+    2605,
+    2595
+   ],
+   "features_in_both": 2585,
+   "features_in_either": 2615,
+   "attributes": [
+    1270,
+    1261
+   ],
+   "attributes_in_both": 1261,
+   "max_abs_diff": 0.1713,
+   "median_abs_diff": 0.010737
+  },
+  "pycrfsuite / rust_unlimited": {
+   "features": [
+    2605,
+    2599
+   ],
+   "features_in_both": 2585,
+   "features_in_either": 2619,
+   "attributes": [
+    1270,
+    1262
+   ],
+   "attributes_in_both": 1261,
+   "max_abs_diff": 0.2541,
+   "median_abs_diff": 0.011011
+  },
+  "pycrfsuite / rust_stopped": {
+   "features": [
+    2605,
+    2616
+   ],
+   "features_in_both": 2590,
+   "features_in_either": 2631,
+   "attributes": [
+    1270,
+    1268
+   ],
+   "attributes_in_both": 1265,
+   "max_abs_diff": 0.1824,
+   "median_abs_diff": 0.014616
+  },
+  "pycrfsuite_no_delta / rust_unlimited": {
+   "features": [
+    2599,
+    2599
+   ],
+   "features_in_both": 2599,
+   "features_in_either": 2599,
+   "attributes": [
+    1262,
+    1262
+   ],
+   "attributes_in_both": 1262,
+   "max_abs_diff": 0.0033,
+   "median_abs_diff": 4.9e-05
+  },
+  "pycrfsuite / pycrfsuite_no_delta": {
+   "features": [
+    2605,
+    2599
+   ],
+   "features_in_both": 2585,
+   "features_in_either": 2619,
+   "attributes": [
+    1270,
+    1262
+   ],
+   "attributes_in_both": 1261,
+   "max_abs_diff": 0.253,
+   "median_abs_diff": 0.010962
+  }
+ },
+ "disagreements": {
+  "total": 1,
+  "listed": 1
+ },
+ "shuffled_orders": {
+  "pairs": 10,
+  "strings_identical_min": 10996,
+  "strings_identical_max": 10997,
+  "strings_pct_min": 99.991,
+  "strings_pct_max": 100.0,
+  "tokens_identical_min": 60787,
+  "tokens_identical_max": 60788,
+  "tokens_pct_min": 99.9984,
+  "tokens_pct_max": 100.0,
+  "against_ordered_strings_pct": [
+   100.0,
+   99.991,
+   99.991,
+   100.0,
+   99.991
+  ]
+ },
+ "held_out_rows": {
+  "labeled": {
+   "in_file": 146,
+   "dropped_as_in_training": 10,
+   "used": 136
+  },
+  "multi_word_state_addresses": {
+   "in_file": 5,
+   "dropped_as_in_training": 0,
+   "used": 5
+  },
+  "simple_address_patterns": {
+   "in_file": 8,
+   "dropped_as_in_training": 1,
+   "used": 7
+  },
+  "synthetic_clean_osm_data": {
+   "in_file": 4120,
+   "dropped_as_in_training": 20,
+   "used": 4100
+  },
+  "synthetic_osm_data": {
+   "in_file": 4122,
+   "dropped_as_in_training": 18,
+   "used": 4104
+  },
+  "us50_test_tagged": {
+   "in_file": 687,
+   "dropped_as_in_training": 86,
+   "used": 601
+  }
+ },
+ "held_out_accuracy": {
+  "shipped": {
+   "labeled": {
+    "tokens": "1035/1035",
+    "tokens_pct": 100.0,
+    "strings": "136/136",
+    "strings_pct": 100.0
+   },
+   "multi_word_state_addresses": {
+    "tokens": "50/50",
+    "tokens_pct": 100.0,
+    "strings": "5/5",
+    "strings_pct": 100.0
+   },
+   "simple_address_patterns": {
+    "tokens": "46/46",
+    "tokens_pct": 100.0,
+    "strings": "7/7",
+    "strings_pct": 100.0
+   },
+   "synthetic_clean_osm_data": {
+    "tokens": "20822/20858",
+    "tokens_pct": 99.827,
+    "strings": "4067/4100",
+    "strings_pct": 99.195
+   },
+   "synthetic_osm_data": {
+    "tokens": "20907/20907",
+    "tokens_pct": 100.0,
+    "strings": "4104/4104",
+    "strings_pct": 100.0
+   },
+   "us50_test_tagged": {
+    "tokens": "3178/4025",
+    "tokens_pct": 78.957,
+    "strings": "34/601",
+    "strings_pct": 5.657
+   },
+   "total": {
+    "tokens": "46038/46921",
+    "tokens_pct": 98.118,
+    "strings": "8353/8953",
+    "strings_pct": 93.298
+   },
+   "total_without_synthetic": {
+    "tokens": "4309/5156",
+    "tokens_pct": 83.573,
+    "strings": "182/749",
+    "strings_pct": 24.299
+   }
+  },
+  "pycrfsuite": {
+   "labeled": {
+    "tokens": "1035/1035",
+    "tokens_pct": 100.0,
+    "strings": "136/136",
+    "strings_pct": 100.0
+   },
+   "multi_word_state_addresses": {
+    "tokens": "50/50",
+    "tokens_pct": 100.0,
+    "strings": "5/5",
+    "strings_pct": 100.0
+   },
+   "simple_address_patterns": {
+    "tokens": "46/46",
+    "tokens_pct": 100.0,
+    "strings": "7/7",
+    "strings_pct": 100.0
+   },
+   "synthetic_clean_osm_data": {
+    "tokens": "20822/20858",
+    "tokens_pct": 99.827,
+    "strings": "4067/4100",
+    "strings_pct": 99.195
+   },
+   "synthetic_osm_data": {
+    "tokens": "20907/20907",
+    "tokens_pct": 100.0,
+    "strings": "4104/4104",
+    "strings_pct": 100.0
+   },
+   "us50_test_tagged": {
+    "tokens": "3178/4025",
+    "tokens_pct": 78.957,
+    "strings": "34/601",
+    "strings_pct": 5.657
+   },
+   "total": {
+    "tokens": "46038/46921",
+    "tokens_pct": 98.118,
+    "strings": "8353/8953",
+    "strings_pct": 93.298
+   },
+   "total_without_synthetic": {
+    "tokens": "4309/5156",
+    "tokens_pct": 83.573,
+    "strings": "182/749",
+    "strings_pct": 24.299
+   }
+  },
+  "rust": {
+   "labeled": {
+    "tokens": "1035/1035",
+    "tokens_pct": 100.0,
+    "strings": "136/136",
+    "strings_pct": 100.0
+   },
+   "multi_word_state_addresses": {
+    "tokens": "50/50",
+    "tokens_pct": 100.0,
+    "strings": "5/5",
+    "strings_pct": 100.0
+   },
+   "simple_address_patterns": {
+    "tokens": "46/46",
+    "tokens_pct": 100.0,
+    "strings": "7/7",
+    "strings_pct": 100.0
+   },
+   "synthetic_clean_osm_data": {
+    "tokens": "20822/20858",
+    "tokens_pct": 99.827,
+    "strings": "4067/4100",
+    "strings_pct": 99.195
+   },
+   "synthetic_osm_data": {
+    "tokens": "20907/20907",
+    "tokens_pct": 100.0,
+    "strings": "4104/4104",
+    "strings_pct": 100.0
+   },
+   "us50_test_tagged": {
+    "tokens": "3178/4025",
+    "tokens_pct": 78.957,
+    "strings": "34/601",
+    "strings_pct": 5.657
+   },
+   "total": {
+    "tokens": "46038/46921",
+    "tokens_pct": 98.118,
+    "strings": "8353/8953",
+    "strings_pct": 93.298
+   },
+   "total_without_synthetic": {
+    "tokens": "4309/5156",
+    "tokens_pct": 83.573,
+    "strings": "182/749",
+    "strings_pct": 24.299
+   }
+  },
+  "rust_unlimited": {
+   "labeled": {
+    "tokens": "1035/1035",
+    "tokens_pct": 100.0,
+    "strings": "136/136",
+    "strings_pct": 100.0
+   },
+   "multi_word_state_addresses": {
+    "tokens": "50/50",
+    "tokens_pct": 100.0,
+    "strings": "5/5",
+    "strings_pct": 100.0
+   },
+   "simple_address_patterns": {
+    "tokens": "46/46",
+    "tokens_pct": 100.0,
+    "strings": "7/7",
+    "strings_pct": 100.0
+   },
+   "synthetic_clean_osm_data": {
+    "tokens": "20822/20858",
+    "tokens_pct": 99.827,
+    "strings": "4067/4100",
+    "strings_pct": 99.195
+   },
+   "synthetic_osm_data": {
+    "tokens": "20907/20907",
+    "tokens_pct": 100.0,
+    "strings": "4104/4104",
+    "strings_pct": 100.0
+   },
+   "us50_test_tagged": {
+    "tokens": "3178/4025",
+    "tokens_pct": 78.957,
+    "strings": "34/601",
+    "strings_pct": 5.657
+   },
+   "total": {
+    "tokens": "46038/46921",
+    "tokens_pct": 98.118,
+    "strings": "8353/8953",
+    "strings_pct": 93.298
+   },
+   "total_without_synthetic": {
+    "tokens": "4309/5156",
+    "tokens_pct": 83.573,
+    "strings": "182/749",
+    "strings_pct": 24.299
+   }
+  },
+  "rust_stopped": {
+   "labeled": {
+    "tokens": "1035/1035",
+    "tokens_pct": 100.0,
+    "strings": "136/136",
+    "strings_pct": 100.0
+   },
+   "multi_word_state_addresses": {
+    "tokens": "50/50",
+    "tokens_pct": 100.0,
+    "strings": "5/5",
+    "strings_pct": 100.0
+   },
+   "simple_address_patterns": {
+    "tokens": "46/46",
+    "tokens_pct": 100.0,
+    "strings": "7/7",
+    "strings_pct": 100.0
+   },
+   "synthetic_clean_osm_data": {
+    "tokens": "20822/20858",
+    "tokens_pct": 99.827,
+    "strings": "4067/4100",
+    "strings_pct": 99.195
+   },
+   "synthetic_osm_data": {
+    "tokens": "20907/20907",
+    "tokens_pct": 100.0,
+    "strings": "4104/4104",
+    "strings_pct": 100.0
+   },
+   "us50_test_tagged": {
+    "tokens": "3178/4025",
+    "tokens_pct": 78.957,
+    "strings": "34/601",
+    "strings_pct": 5.657
+   },
+   "total": {
+    "tokens": "46038/46921",
+    "tokens_pct": 98.118,
+    "strings": "8353/8953",
+    "strings_pct": 93.298
+   },
+   "total_without_synthetic": {
+    "tokens": "4309/5156",
+    "tokens_pct": 83.573,
+    "strings": "182/749",
+    "strings_pct": 24.299
+   }
+  },
+  "pycrfsuite_no_delta": {
+   "labeled": {
+    "tokens": "1035/1035",
+    "tokens_pct": 100.0,
+    "strings": "136/136",
+    "strings_pct": 100.0
+   },
+   "multi_word_state_addresses": {
+    "tokens": "50/50",
+    "tokens_pct": 100.0,
+    "strings": "5/5",
+    "strings_pct": 100.0
+   },
+   "simple_address_patterns": {
+    "tokens": "46/46",
+    "tokens_pct": 100.0,
+    "strings": "7/7",
+    "strings_pct": 100.0
+   },
+   "synthetic_clean_osm_data": {
+    "tokens": "20822/20858",
+    "tokens_pct": 99.827,
+    "strings": "4067/4100",
+    "strings_pct": 99.195
+   },
+   "synthetic_osm_data": {
+    "tokens": "20907/20907",
+    "tokens_pct": 100.0,
+    "strings": "4104/4104",
+    "strings_pct": 100.0
+   },
+   "us50_test_tagged": {
+    "tokens": "3178/4025",
+    "tokens_pct": 78.957,
+    "strings": "34/601",
+    "strings_pct": 5.657
+   },
+   "total": {
+    "tokens": "46038/46921",
+    "tokens_pct": 98.118,
+    "strings": "8353/8953",
+    "strings_pct": 93.298
+   },
+   "total_without_synthetic": {
+    "tokens": "4309/5156",
+    "tokens_pct": 83.573,
+    "strings": "182/749",
+    "strings_pct": 24.299
+   }
+  },
+  "rust_without_unlicensed": {
+   "labeled": {
+    "tokens": "1034/1035",
+    "tokens_pct": 99.903,
+    "strings": "135/136",
+    "strings_pct": 99.265
+   },
+   "multi_word_state_addresses": {
+    "tokens": "50/50",
+    "tokens_pct": 100.0,
+    "strings": "5/5",
+    "strings_pct": 100.0
+   },
+   "simple_address_patterns": {
+    "tokens": "46/46",
+    "tokens_pct": 100.0,
+    "strings": "7/7",
+    "strings_pct": 100.0
+   },
+   "synthetic_clean_osm_data": {
+    "tokens": "20557/20858",
+    "tokens_pct": 98.557,
+    "strings": "3902/4100",
+    "strings_pct": 95.171
+   },
+   "synthetic_osm_data": {
+    "tokens": "20771/20907",
+    "tokens_pct": 99.35,
+    "strings": "3968/4104",
+    "strings_pct": 96.686
+   },
+   "us50_test_tagged": {
+    "tokens": "3177/4025",
+    "tokens_pct": 78.932,
+    "strings": "34/601",
+    "strings_pct": 5.657
+   },
+   "total": {
+    "tokens": "45635/46921",
+    "tokens_pct": 97.259,
+    "strings": "8051/8953",
+    "strings_pct": 89.925
+   },
+   "total_without_synthetic": {
+    "tokens": "4307/5156",
+    "tokens_pct": 83.534,
+    "strings": "181/749",
+    "strings_pct": 24.166
+   }
+  },
+  "pycrfsuite_without_unlicensed": {
+   "labeled": {
+    "tokens": "1034/1035",
+    "tokens_pct": 99.903,
+    "strings": "135/136",
+    "strings_pct": 99.265
+   },
+   "multi_word_state_addresses": {
+    "tokens": "50/50",
+    "tokens_pct": 100.0,
+    "strings": "5/5",
+    "strings_pct": 100.0
+   },
+   "simple_address_patterns": {
+    "tokens": "46/46",
+    "tokens_pct": 100.0,
+    "strings": "7/7",
+    "strings_pct": 100.0
+   },
+   "synthetic_clean_osm_data": {
+    "tokens": "20557/20858",
+    "tokens_pct": 98.557,
+    "strings": "3902/4100",
+    "strings_pct": 95.171
+   },
+   "synthetic_osm_data": {
+    "tokens": "20771/20907",
+    "tokens_pct": 99.35,
+    "strings": "3968/4104",
+    "strings_pct": 96.686
+   },
+   "us50_test_tagged": {
+    "tokens": "3177/4025",
+    "tokens_pct": 78.932,
+    "strings": "34/601",
+    "strings_pct": 5.657
+   },
+   "total": {
+    "tokens": "45635/46921",
+    "tokens_pct": 97.259,
+    "strings": "8051/8953",
+    "strings_pct": 89.925
+   },
+   "total_without_synthetic": {
+    "tokens": "4307/5156",
+    "tokens_pct": 83.534,
+    "strings": "181/749",
+    "strings_pct": 24.166
+   }
+  }
+ },
+ "held_out_accuracy_shuffled_total": [
+  {
+   "tokens": "46038/46921",
+   "tokens_pct": 98.118,
+   "strings": "8353/8953",
+   "strings_pct": 93.298
+  },
+  {
+   "tokens": "46038/46921",
+   "tokens_pct": 98.118,
+   "strings": "8353/8953",
+   "strings_pct": 93.298
+  },
+  {
+   "tokens": "46038/46921",
+   "tokens_pct": 98.118,
+   "strings": "8353/8953",
+   "strings_pct": 93.298
+  },
+  {
+   "tokens": "46038/46921",
+   "tokens_pct": 98.118,
+   "strings": "8353/8953",
+   "strings_pct": 93.298
+  },
+  {
+   "tokens": "46038/46921",
+   "tokens_pct": 98.118,
+   "strings": "8353/8953",
+   "strings_pct": 93.298
+  }
+ ],
+ "us50_wrong_tokens": {
+  "wrong": 847,
+  "street_part_where_file_says_StreetName": 845
+ },
+ "cross_validation": {
+  "pycrfsuite": {
+   "all_folds": {
+    "tokens": "9796/10554",
+    "tokens_pct": 92.818,
+    "strings": "1128/1488",
+    "strings_pct": 75.806
+   },
+   "per_fold_strings_pct": [
+    74.161,
+    73.826,
+    76.51,
+    77.441,
+    77.104
+   ]
+  },
+  "rust": {
+   "all_folds": {
+    "tokens": "9794/10554",
+    "tokens_pct": 92.799,
+    "strings": "1126/1488",
+    "strings_pct": 75.672
+   },
+   "per_fold_strings_pct": [
+    74.161,
+    73.49,
+    76.51,
+    77.104,
+    77.104
+   ]
+  }
+ }
+}

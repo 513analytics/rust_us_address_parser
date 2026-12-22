@@ -1,0 +1,14 @@
+# A development tool for parity/train_report.py. Not part of the published crate.
+[package]
+name = "train-trace"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+usaddress-parser = { path = "../..", features = ["train"] }
+crfs = "0.4"
+serde_json = "1"
+
+# Keep it out of the crate's build.
+[workspace]
